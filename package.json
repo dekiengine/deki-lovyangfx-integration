@@ -2,6 +2,8 @@
   "id": "deki-lovyangfx-integration",
   "displayName": "LovyanGFX Integration",
   "minEngine": "0.40.0",
+  "deprecated": true,
+  "replacedBy": "deki-display",
   "buildDefine": "DEKI_PACKAGE_LOVYANGFX",
   "requires": [
     "deki-i2c",

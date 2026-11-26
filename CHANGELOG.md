@@ -8,6 +8,15 @@ breaking change bumps the minor across the editor, the engine and every
 package together, so a package with no changes of its own is still released
 alongside one that has them.
 
+## Unreleased
+
+### Deprecated
+- This package is deprecated in favour of deki-display, Deki's own display
+  library, and gets no more releases after 0.50. `package.json` says so
+  (`deprecated`, `replacedBy`): the Package Manager no longer offers it, and
+  a project that has it is told what to use instead. The README says how to
+  move.
+
 ## 0.40.0
 
 ### Changed

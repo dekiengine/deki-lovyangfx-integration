@@ -1,5 +1,33 @@
 # Deki LovyanGFX Integration
 
+> **Deprecated: use [deki-display](https://github.com/dekiengine/deki-display).**
+> This package gets no more releases after 0.50. deki-display is Deki's own
+> display library: the common panels, buses and touch controllers (their
+> start-up tables ported from LovyanGFX), with tear-free frames and only the
+> rectangles that changed sent, and no external library to build. A panel it
+> does not know yet is added to deki-display. The
+> LilyGO boards already use it. The Package Manager no longer offers this
+> package, and a project that has it lists it among the checks when it opens
+> in 0.50.
+
+## Moving to deki-display
+
+1. Add `deki-display` to the project (Package Manager), and remove
+   `deki-lovyangfx-integration`.
+2. In the boot scene, replace each component:
+
+   | This package | deki-display |
+   |---|---|
+   | `LGFXDisplayPanel` (SPI or parallel panel) | the bus's component, then `DisplayPanelComponent` |
+   | `LGFXTouchPanel` | the touch bus's component, then `TouchPanelComponent`, after the display |
+
+   Set the controller, pins, size, rotation and offsets again on the new
+   components; deki-display's README lists each setting.
+   Touch sends the same press, moves and release, in the same order
+   (`PanelTouchInput`), so a scene behaves the same.
+3. A LilyGO board from deki-lilygo-boards needs only **Update** on the
+   project's copy of the board: its boards moved to deki-display in 0.20.
+
 Docs: https://dekiengine.github.io/deki-lovyangfx-integration/ (components and properties, generated from the code)
 
 LovyanGFX display and touch panel driver integration for the Deki Engine.
