@@ -208,7 +208,7 @@ bool LovyanGFXDisplay::SetAsyncPresent(bool on)
         }
         for (uint8_t*& staging : m_Staging)
         {
-            heap_caps_free(staging);
+            heap_caps_free(staging);  // deki-alloc-ok: deprecated package, kept as it shipped
             staging = nullptr;
         }
         m_StagingBytes = 0;
@@ -228,6 +228,7 @@ bool LovyanGFXDisplay::SetAsyncPresent(bool on)
     const size_t bytes = Deki::FrameBufferBytes(Deki::ColorFormat::RGB565, m_DisplayWidth, m_DisplayHeight);
     for (uint8_t*& staging : m_Staging)
     {
+        // deki-alloc-ok: deprecated package, kept as it shipped
         staging = static_cast<uint8_t*>(heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
     }
     m_FrameReady = xQueueCreate(2, sizeof(PresentJob));
