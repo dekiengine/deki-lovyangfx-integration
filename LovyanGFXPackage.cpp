@@ -33,7 +33,7 @@ extern "C"
     /// returns how many components it registered. Call it from the editor at
     /// startup; the call alone makes the linker keep the DLL and run its
     /// static initialisers.
-    DEKI_LOVYANGFX_API int DekiLovyanGFXEnsureRegistered(void)
+    DEKI_LOVYANGFX_API int DekiLovyanGFXEnsureRegistered()
     {
         if (s_LovyanGFXRegistered)
         {
@@ -51,12 +51,12 @@ extern "C"
     // Plugin metadata, for dynamic loading
     // =============================================================================
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki LovyanGFX Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -65,17 +65,17 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_LovyanGFXRegistered = false;
     }
 
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiLovyanGFXGetAutoComponentCount();
     }
@@ -85,7 +85,7 @@ extern "C"
         return ::DekiLovyanGFXGetAutoComponentMeta(index);
     }
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiLovyanGFXEnsureRegistered();
     }
@@ -94,7 +94,7 @@ extern "C"
     // Package-specific API, named so linked DLLs do not clash
     // =============================================================================
 
-    DEKI_LOVYANGFX_API const char* DekiLovyanGFXGetName(void)
+    DEKI_LOVYANGFX_API const char* DekiLovyanGFXGetName()
     {
         return "LovyanGFX";
     }

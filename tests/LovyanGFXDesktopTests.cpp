@@ -40,9 +40,9 @@ const Deki::ComponentMeta* DekiLovyanGFXGetAutoComponentMeta(int)
 
 extern "C"
 {
-    int DekiLovyanGFXEnsureRegistered(void);
-    const char* DekiPluginGetVersion(void);
-    void DekiPluginShutdown(void);
+    int DekiLovyanGFXEnsureRegistered();
+    const char* DekiPluginGetVersion();
+    void DekiPluginShutdown();
 }
 
 TEST(LovyanGFXDesktop, PanelsLetABoardsBootSceneRun)
